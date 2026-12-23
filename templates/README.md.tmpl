@@ -101,6 +101,11 @@ make all            # tests -> DuckDB build -> analysis -> figures -> notebooks 
 make app            # dashboard at http://localhost:8501  (same as: streamlit run app/app.py)
 ```
 
+**Hosted dashboard (Streamlit Community Cloud):** set the main file to `app/app.py`. Cloud
+installs the lean `app/requirements.txt` (dashboard packages only) and reads the committed
+`app/data/app.duckdb`, a 5 MB export of the daily tables and fire points made by `make app-db`.
+The full database and raw data are not needed and are not committed.
+
 Run order without make: `download_weather`, `download_firms`, `download_openaq` → `build_db` →
 `analysis` → `figures` → `scripts/make_notebooks.py` + nbconvert → `render_docs` (all as
 `python -m src.pm25.<module>`). Settings (years, windows, thresholds, seed) live in

@@ -1,7 +1,8 @@
 """Streamlit dashboard: crop fires upwind vs Delhi-NCR PM2.5.
 
 Run from the repo root:  streamlit run app/app.py
-Reads only data/processed/pm25.duckdb (built by `make build`) and reports/tables/.
+Reads data/processed/pm25.duckdb (built by `make build`) when it exists; otherwise the
+committed app/data/app.duckdb (`make app-db`), so a hosted copy runs straight from the repo.
 """
 from __future__ import annotations
 
@@ -22,19 +23,24 @@ from src.pm25.config import DB_PATH, load_config  # noqa: E402
 from src.pm25.lag import lag_correlations  # noqa: E402
 
 BLUE, ORANGE, GREY = "#257de0", "#f47230", "#8a8a8a"
+# Full-width charts: newer Streamlit takes width="stretch"; older versions use_container_width.
+_v = tuple(int(x) for x in st.__version__.split(".")[:2])
+STRETCH = {"width": "stretch"} if _v >= (1, 46) else {"use_container_width": True}
 SOURCE = "Sources: CPCB via OpenAQ · NASA FIRMS VIIRS S-NPP · Open-Meteo (ERA5)"
 
 st.set_page_config(page_title="Crop fires vs Delhi-NCR PM2.5", layout="wide")
 cfg = load_config()
 
-if not DB_PATH.exists():
-    st.error("Database not found. Run `make all` (or `make build`) first.")
+APP_DB = ROOT / "app" / "data" / "app.duckdb"
+DB = DB_PATH if DB_PATH.exists() else APP_DB
+if not DB.exists():
+    st.error("Database not found. Run `make all` (or `make build` and `make app-db`) first.")
     st.stop()
 
 
 @st.cache_data
 def q(sql: str, params: tuple = ()) -> pd.DataFrame:
-    con = duckdb.connect(str(DB_PATH), read_only=True)
+    con = duckdb.connect(str(DB), read_only=True)
     try:
         return con.execute(sql, list(params)).df()
     finally:
@@ -94,21 +100,24 @@ fig.add_trace(go.Bar(x=d["date"], y=d["fires"], marker_color=ORANGE, name="Fire 
 fig.update_yaxes(title_text="µg/m³", row=1, col=1)
 fig.update_yaxes(title_text="detections", row=2, col=1)
 fig.update_layout(height=560, hovermode="x unified", margin=dict(t=40, b=30), legend=dict(orientation="h", y=1.08))
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, **STRETCH)
 st.caption(SOURCE + ". Gaps in PM2.5 = days below the station minimum (not imputed).")
 
 # ------------------------------------------------------------------ lag chart
 left, right = st.columns([1, 1])
 with left:
     st.subheader("Lag correlation (all available years, Oct-Nov)")
+    # Lags pivoted with conditional aggregation rather than PIVOT: DuckDB >= 2.0 refuses
+    # bound parameters in a statement containing PIVOT.
+    lag_cols = ", ".join(f"MAX(value) FILTER (WHERE lag = {k}) AS f{k}"
+                         for k in range(cfg["analysis"]["max_lag"] + 1))
     p = q(f"""
-        WITH lags AS (PIVOT (SELECT date, lag, value FROM fire_lags WHERE variant = '{variant}')
-                      ON 'f' || lag USING FIRST(value) GROUP BY date)
+        WITH lags AS (SELECT date, {lag_cols} FROM fire_lags WHERE variant = ? GROUP BY date)
         SELECT s.pm25, w.wind_nw, lags.* EXCLUDE (date)
         FROM pm_series s JOIN lags USING (date)
         JOIN daily_weather w ON w.city = s.weather_city AND w.date = s.date
         WHERE s.series = ? AND strftime(s.date, '%m-%d') BETWEEN ? AND ?""",
-          (series, *cfg["period"]["core_window"]))
+          (variant, series, *cfg["period"]["core_window"]))
     lags = range(0, cfg["analysis"]["max_lag"] + 1)
     lf = go.Figure()
     for cond, mask, col in (("Wind from NW/N", p["wind_nw"] == True, ORANGE), ("Other wind", p["wind_nw"] == False, BLUE)):  # noqa: E712
@@ -119,7 +128,7 @@ with left:
     lf.add_hline(y=0, line=dict(color=GREY, width=1))
     lf.update_layout(height=380, xaxis_title="Lag (days): fires on t-k vs PM2.5 on t",
                      yaxis_title="Spearman r", margin=dict(t=20), legend=dict(orientation="h", y=1.12))
-    st.plotly_chart(lf, use_container_width=True)
+    st.plotly_chart(lf, **STRETCH)
     st.caption("Point estimates only; see REPORT.md for bootstrap confidence intervals.")
 
 # ------------------------------------------------------------------ fire map
