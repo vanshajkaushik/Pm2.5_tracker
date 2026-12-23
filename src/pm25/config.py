@@ -42,4 +42,7 @@ def require_env(name: str) -> str:
 
 
 for d in (RAW, INTERIM, PROCESSED, FIG_DIR, TABLE_DIR):
-    d.mkdir(parents=True, exist_ok=True)
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except OSError:  # read-only host (e.g. a hosted dashboard): folders are only needed by the pipeline
+        pass

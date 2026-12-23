@@ -1,0 +1,12 @@
+# Dashboard-only dependencies. Streamlit Community Cloud reads this file (next to app.py)
+# instead of the full pipeline requirements in the repo root.
+streamlit>=1.40
+duckdb>=1.1
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+plotly>=5.24
+folium>=0.18
+streamlit-folium>=0.23
+pyyaml>=6.0
+python-dotenv>=1.0

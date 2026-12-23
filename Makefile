@@ -4,7 +4,7 @@ PY := .venv/bin/python
 export PYTHONHASHSEED := 0
 export MPLBACKEND := Agg
 
-.PHONY: setup download build analysis figures notebooks docs test app all rebuild clean
+.PHONY: setup download build app-db analysis figures notebooks docs test app all rebuild clean
 
 setup:            ## create virtualenv and install pinned dependencies
 	python3 -m venv .venv
@@ -18,6 +18,9 @@ download:         ## fetch raw data into data/raw (needs FIRMS_MAP_KEY and OPENA
 
 build:            ## clean raw data, load DuckDB, run sql/*.sql, write reports/cleaning_report.md
 	$(PY) -m src.pm25.build_db
+
+app-db:           ## small dashboard database -> app/data/app.duckdb (committed, used by hosted app)
+	$(PY) -m src.pm25.export_app_db
 
 analysis:         ## lag analysis, HAC model, robustness -> reports/results.json + tables
 	$(PY) -m src.pm25.analysis
@@ -38,7 +41,7 @@ test:             ## unit tests
 app:              ## launch the dashboard
 	.venv/bin/streamlit run app/app.py
 
-all: build analysis figures notebooks docs test
+all: build app-db analysis figures notebooks docs test
 
 rebuild: download all
 
