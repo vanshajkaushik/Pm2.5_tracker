@@ -1,0 +1,29 @@
+series,kind,condition,peak_lag,r_peak,n
+Delhi,level,Wind from NW/N,3,0.7766977086474244,111
+Delhi,change,Wind from NW/N,3,0.23105550993699936,101
+Delhi,level,Other wind,5,0.6910597874046871,98
+Delhi,change,Other wind,0,0.28461543851679516,95
+Gurugram,level,Wind from NW/N,3,0.6407332104203574,95
+Gurugram,change,Wind from NW/N,1,0.14203921292332947,84
+Gurugram,level,Other wind,5,0.5574245975653755,99
+Gurugram,change,Other wind,0,0.22949618674244035,90
+Noida,level,Wind from NW/N,3,0.7476878605405588,132
+Noida,change,Wind from NW/N,3,0.19126055089888283,121
+Noida,level,Other wind,6,0.6756948272048181,70
+Noida,change,Other wind,0,0.3812416500496666,66
+Faridabad,level,Wind from NW/N,3,0.7748125530952146,122
+Faridabad,change,Wind from NW/N,3,0.2977514468503245,107
+Faridabad,level,Other wind,6,0.6897017446023743,72
+Faridabad,change,Other wind,0,0.2343809239217486,67
+Ghaziabad,level,Wind from NW/N,2,0.7510262755391562,132
+Ghaziabad,change,Wind from NW/N,3,0.20407171984261263,118
+Ghaziabad,level,Other wind,6,0.5688877756750541,66
+Ghaziabad,change,Other wind,0,0.3964038834845671,62
+NCR mean,level,Wind from NW/N,3,0.7629191321983584,110
+NCR mean,change,Wind from NW/N,3,0.24327778744984915,100
+NCR mean,level,Other wind,5,0.6965874496246118,98
+NCR mean,change,Other wind,0,0.29233536544865363,95
+Delhi (US Embassy),level,Wind from NW/N,7,0.6149072819001236,207
+Delhi (US Embassy),change,Wind from NW/N,1,0.09399368707080978,202
+Delhi (US Embassy),level,Other wind,6,0.583628250414588,200
+Delhi (US Embassy),change,Other wind,0,0.26572099632175555,194

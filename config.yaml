@@ -1,0 +1,60 @@
+# Central configuration. Every script reads this file; change values here, not in code.
+period:
+  years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  start_mmdd: "09-01"
+  end_mmdd: "12-31"
+  core_window: ["10-01", "11-30"]     # the Oct-Nov "spike" window
+  baseline_window: ["09-01", "09-30"] # pre-burning baseline used to size the spike
+
+cities:                                # weather is fetched at these points
+  Delhi:     {lat: 28.6139, lon: 77.2090}
+  Gurugram:  {lat: 28.4595, lon: 77.0266}
+  Noida:     {lat: 28.5355, lon: 77.3910}
+  Faridabad: {lat: 28.4089, lon: 77.3178}
+  Ghaziabad: {lat: 28.6692, lon: 77.4538}
+main_city: Delhi
+
+openaq:
+  station_bbox: [76.80, 28.30, 77.60, 28.95]   # W,S,E,N used to discover stations
+  providers: ["CPCB", "caaqm"]                 # both are CPCB CAAQMS feeds on OpenAQ
+  supplementary_location_ids: [8118]           # US Embassy New Delhi (AirNow) - robustness only
+  s3_bucket_url: "https://openaq-data-archive.s3.amazonaws.com"
+
+cleaning:
+  min_valid_ugm3: 0.0          # values <= this are physically impossible -> dropped
+  max_valid_ugm3: 1000.0       # BAM instrument range used by CPCB; above = error/saturation
+  flatline_hours: 8            # >= this many identical consecutive hourly values -> stuck sensor
+  min_hours_per_station_day: 18   # 75% completeness rule
+  min_stations_per_city_day:
+    Delhi: 5
+    default: 1
+
+fires:
+  product: VIIRS_SNPP_SP        # standard-processing archive (consistent algorithm 2012+)
+  bbox: [73.80, 27.60, 77.60, 32.60]           # Punjab + Haryana envelope, W,S,E,N
+  exclude_bbox: [76.80, 28.20, 77.60, 28.95]   # NCR itself: local, not upwind, fires removed
+  core_bbox: [73.80, 29.50, 76.95, 32.60]      # Punjab-dominated sub-box (robustness)
+  default_confidence: ["n", "h"]               # nominal + high; low dropped
+  day_range: 5                                 # days per API request
+  request_sleep_s: 1.0
+
+weather:
+  hourly_vars: [temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m,
+                wind_speed_100m, wind_direction_100m, boundary_layer_height]
+  timezone: Asia/Kolkata
+
+analysis:
+  nw_sector_deg: [292.5, 22.5]       # wind FROM NW or N (clockwise from 292.5 to 22.5)
+  wide_sector_deg: [247.5, 22.5]     # WSW..N, robustness
+  max_lag: 7
+  ncr_min_cities: 3
+  min_core_days_for_yoy: 30         # year needs >= 30 of 61 Oct-Nov days to enter year-over-year comparisons                  # NCR-mean series needs >= 3 cities that day
+  dl_max_lag: 5                      # distributed-lag model lags 0..5
+  hac_maxlags: 7
+  fires_unit: 100                    # model coefficients are per 100 detections
+  bootstrap_reps: 1000
+  bootstrap_block: 7
+  seed: 42
+  diwali_dates: ["2018-11-07", "2019-10-27", "2020-11-14", "2021-11-04",
+                 "2022-10-24", "2023-11-12", "2024-10-31"]
+  diwali_window_days: [0, 1]         # Diwali day and the day after flagged

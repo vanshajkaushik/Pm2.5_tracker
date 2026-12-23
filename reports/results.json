@@ -1,0 +1,466 @@
+{
+  "generated": "2026-12-22",
+  "config": {
+    "years_configured": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "core_window": [
+      "10-01",
+      "11-30"
+    ],
+    "nw_sector_deg": [
+      292.5,
+      22.5
+    ],
+    "dl_max_lag": 5,
+    "max_lag": 7,
+    "hac_maxlags": 7,
+    "min_stations": {
+      "Delhi": 5,
+      "default": 1
+    },
+    "min_hours": 18
+  },
+  "pm_years_main": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "pm_years_missing": [
+    2023,
+    2024
+  ],
+  "season_main": {
+    "2018": {
+      "baseline": 49.1,
+      "core": 163.1,
+      "peak7": 327.3,
+      "peak7_date": "2018-12-22",
+      "fires_core": 70822,
+      "days_core": 50,
+      "peak_fire_day": "2018-11-08",
+      "adequate": true
+    },
+    "2019": {
+      "baseline": 41.1,
+      "core": 140.7,
+      "peak7": 337.6,
+      "peak7_date": "2019-11-12",
+      "fires_core": 52454,
+      "days_core": 50,
+      "peak_fire_day": "2019-11-04",
+      "adequate": true
+    },
+    "2020": {
+      "baseline": 49.3,
+      "core": 179.3,
+      "peak7": 361.3,
+      "peak7_date": "2020-11-07",
+      "fires_core": 80467,
+      "days_core": 45,
+      "peak_fire_day": "2020-11-05",
+      "adequate": true
+    },
+    "2021": {
+      "baseline": 36.0,
+      "core": 187.6,
+      "peak7": 305.5,
+      "peak7_date": "2021-11-07",
+      "fires_core": 91724,
+      "days_core": 48,
+      "peak_fire_day": "2021-11-05",
+      "adequate": true
+    },
+    "2022": {
+      "baseline": 47.8,
+      "core": 55.1,
+      "peak7": 80.0,
+      "peak7_date": "2022-10-15",
+      "fires_core": 53325,
+      "days_core": 16,
+      "peak_fire_day": "2022-11-11",
+      "adequate": false
+    }
+  },
+  "fires_core_by_year": {
+    "2018": 70822,
+    "2019": 52454,
+    "2020": 80467,
+    "2021": 91724,
+    "2022": 53325,
+    "2023": 36334,
+    "2024": 15037
+  },
+  "yoy_years": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "yoy_years_excluded": [
+    2022
+  ],
+  "pm_core_mean_main": 167.7,
+  "pm_base_mean_main": 43.9,
+  "pm_core_change_pct": 15.0,
+  "fires_change_pm_years_pct": 30.0,
+  "embassy_trend": {
+    "first_year": 2018,
+    "last_year": 2024,
+    "pm_first": 148.1,
+    "pm_last": 161.9,
+    "pm_change_pct": 9.0,
+    "fires_first": 70822,
+    "fires_last": 15037,
+    "fires_change_pct": -79.0,
+    "pm_min": 131.4,
+    "pm_max": 165.3,
+    "years_used": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "pm_core_over_base_ratio": 3.82,
+  "lag": {
+    "change": {
+      "All days": {
+        "peak_lag": 3,
+        "r_peak": 0.14,
+        "ci_lo": 0.03,
+        "ci_hi": 0.3,
+        "n": 196,
+        "r_lag0": 0.07,
+        "r_by_lag": {
+          "0": 0.07,
+          "1": 0.07,
+          "2": 0.14,
+          "3": 0.14,
+          "4": -0.02,
+          "5": -0.01,
+          "6": -0.01,
+          "7": -0.04
+        },
+        "ci_excludes_zero": {
+          "0": false,
+          "1": false,
+          "2": false,
+          "3": true,
+          "4": false,
+          "5": false,
+          "6": false,
+          "7": false
+        }
+      },
+      "Other wind": {
+        "peak_lag": 0,
+        "r_peak": 0.28,
+        "ci_lo": 0.19,
+        "ci_hi": 0.43,
+        "n": 95,
+        "r_lag0": 0.28,
+        "r_by_lag": {
+          "0": 0.28,
+          "1": 0.06,
+          "2": 0.12,
+          "3": 0.06,
+          "4": -0.03,
+          "5": 0.04,
+          "6": -0.19,
+          "7": -0.1
+        },
+        "ci_excludes_zero": {
+          "0": true,
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": true,
+          "7": false
+        }
+      },
+      "Wind from NW/N": {
+        "peak_lag": 3,
+        "r_peak": 0.23,
+        "ci_lo": 0.11,
+        "ci_hi": 0.45,
+        "n": 101,
+        "r_lag0": -0.14,
+        "r_by_lag": {
+          "0": -0.14,
+          "1": 0.08,
+          "2": 0.17,
+          "3": 0.23,
+          "4": -0.01,
+          "5": -0.07,
+          "6": 0.19,
+          "7": 0.02
+        },
+        "ci_excludes_zero": {
+          "0": false,
+          "1": false,
+          "2": true,
+          "3": true,
+          "4": false,
+          "5": false,
+          "6": false,
+          "7": false
+        }
+      }
+    },
+    "level": {
+      "All days": {
+        "peak_lag": 3,
+        "r_peak": 0.72,
+        "ci_lo": 0.6,
+        "ci_hi": 0.83,
+        "n": 209,
+        "r_lag0": 0.6,
+        "r_by_lag": {
+          "0": 0.6,
+          "1": 0.67,
+          "2": 0.71,
+          "3": 0.72,
+          "4": 0.71,
+          "5": 0.69,
+          "6": 0.69,
+          "7": 0.67
+        },
+        "ci_excludes_zero": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "7": true
+        }
+      },
+      "Other wind": {
+        "peak_lag": 5,
+        "r_peak": 0.69,
+        "ci_lo": 0.6,
+        "ci_hi": 0.8,
+        "n": 98,
+        "r_lag0": 0.62,
+        "r_by_lag": {
+          "0": 0.62,
+          "1": 0.63,
+          "2": 0.64,
+          "3": 0.65,
+          "4": 0.68,
+          "5": 0.69,
+          "6": 0.67,
+          "7": 0.63
+        },
+        "ci_excludes_zero": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "7": true
+        }
+      },
+      "Wind from NW/N": {
+        "peak_lag": 3,
+        "r_peak": 0.78,
+        "ci_lo": 0.66,
+        "ci_hi": 0.89,
+        "n": 111,
+        "r_lag0": 0.59,
+        "r_by_lag": {
+          "0": 0.59,
+          "1": 0.69,
+          "2": 0.75,
+          "3": 0.78,
+          "4": 0.73,
+          "5": 0.7,
+          "6": 0.7,
+          "7": 0.71
+        },
+        "ci_excludes_zero": {
+          "0": true,
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "7": true
+        }
+      }
+    }
+  },
+  "lag_core_n_nw_days": 111,
+  "lag_core_n_other_days": 98,
+  "model": {
+    "n": 381,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "r2": 0.7,
+    "unit": "100 detections (nominal+high conf.)",
+    "cum_nw": {
+      "est": 3.74,
+      "lo": 2.25,
+      "hi": 5.23,
+      "p": 8.726e-07
+    },
+    "cum_other": {
+      "est": 2.87,
+      "lo": 1.63,
+      "hi": 4.11,
+      "p": 5.593e-06
+    },
+    "nw_minus_other": {
+      "est": 0.87,
+      "lo": -0.35,
+      "hi": 2.08,
+      "p": 0.1619
+    },
+    "contrib_core": {
+      "est": 39.8,
+      "lo": 25.5,
+      "hi": 54.2,
+      "p": 4.907e-08
+    },
+    "pm_core": 158.6,
+    "pm_base": 42.5,
+    "spike": 116.1,
+    "share_of_level_pct": {
+      "est": 25.0,
+      "lo": 16.0,
+      "hi": 34.0
+    },
+    "share_of_spike_pct": {
+      "est": 34.0,
+      "lo": 22.0,
+      "hi": 47.0
+    },
+    "nw_share_core_days_pct": 53.0,
+    "coef_ws10_ms": {
+      "est": -23.8,
+      "lo": -35.9,
+      "hi": -11.7,
+      "p": 0.0001181
+    },
+    "coef_blh_100m": {
+      "est": -8.7,
+      "lo": -19.0,
+      "hi": 1.7,
+      "p": 0.1006
+    },
+    "coef_temp_c": {
+      "est": -8.3,
+      "lo": -10.7,
+      "hi": -5.9,
+      "p": 1.582e-11
+    },
+    "coef_rh_pct": {
+      "est": -1.2,
+      "lo": -2.1,
+      "hi": -0.4,
+      "p": 0.003438
+    },
+    "coef_diwali": {
+      "est": 77.0,
+      "lo": 24.2,
+      "hi": 129.7,
+      "p": 0.004247
+    },
+    "coef_nw": {
+      "est": -1.9,
+      "lo": -20.5,
+      "hi": 16.7,
+      "p": 0.844
+    }
+  },
+  "sd_effects": {
+    "fires_sd_detections": 1432.0,
+    "fires": 47.7,
+    "wind_sd_ms": 0.68,
+    "wind": -16.3,
+    "blh_sd_m": 100.0,
+    "blh": -8.7
+  },
+  "robustness": {
+    "n_specs": 17,
+    "n_nw_positive": 17,
+    "n_nw_ci_above_zero": 17,
+    "n_nw_gt_other": 16,
+    "n_other_ci_above_zero": 17,
+    "share_level_pct_range": [
+      17.0,
+      30.0
+    ],
+    "failed_specs": [],
+    "specs_nw_ci_not_above_zero": []
+  },
+  "us_embassy": {
+    "years": "2018-2024 (7)",
+    "n": 756,
+    "cum_nw": 4.42,
+    "cum_nw_lo": 3.09,
+    "cum_nw_hi": 5.75,
+    "share_level_pct": 23.0
+  },
+  "counts": {
+    "stations_in_scope": 54,
+    "station_hours": 811143,
+    "fire_points": 435301,
+    "fire_points_default": 415673,
+    "city_days": 1909
+  },
+  "stations_per_day": {
+    "Delhi": {
+      "min": 5,
+      "max": 38,
+      "mean": 26.4
+    },
+    "Faridabad": {
+      "min": 1,
+      "max": 4,
+      "mean": 2.0
+    },
+    "Ghaziabad": {
+      "min": 1,
+      "max": 4,
+      "mean": 2.6
+    },
+    "Gurugram": {
+      "min": 1,
+      "max": 4,
+      "mean": 2.2
+    },
+    "Noida": {
+      "min": 1,
+      "max": 4,
+      "mean": 2.8
+    }
+  },
+  "satellite_stations_per_day_range": [
+    1,
+    4
+  ]
+}
